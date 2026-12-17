@@ -99,27 +99,21 @@
 
   // ---------- email drawings calendar ----------
   function emailDrawings() {
-    var w = series(), sm = sheetsByDate(), start = d(S.seriesStart), now = today();
-    var months = [], m = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1)), last = sortedSheets().length ? d(sortedSheets().slice(-1)[0].date) : now;
-    var end = last > now ? last : now;
-    while (m <= end) { months.push(iso(m).slice(0, 7)); m = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + 1, 1)); }
-    months.reverse();
-    var cur = q.get("m") && months.indexOf(q.get("m")) >= 0 ? q.get("m") : months[0];
+    var w = series(), sm = sheetsByDate(), start = d(S.seriesStart), list = sortedSheets();
+    var no = {}; list.forEach(function (s, i) { no[s.date] = String(i + 1).padStart(3, "0"); });
     var h = '<div class="row b"><span>' + esc(w.no) + "</span><span>" + esc(w.title) + '</span><span class="k" style="font-weight:400">' + esc(w.kind) + ', ongoing</span><span style="font-weight:400">' + esc(w.year) + "</span></div>";
-    h += '<div class="panel" style="border:0"><p class="b">' + esc(w.spec) + " / " + S.sheets.length + " sheet" + (S.sheets.length === 1 ? "" : "s") + " so far</p><p>" + esc(w.text) + "</p>";
-    h += '<div class="months">' + months.map(function (k) { var dt = d(k); return '<a href="email-drawings.html?m=' + k + '"' + (k === cur ? ' class="on"' : "") + ">" + MONTH[dt.getUTCMonth()] + " " + dt.getUTCFullYear() + "</a>"; }).join("") + '<span class="muted" style="font-weight:400">· newest first</span></div>';
-    h += '<div class="cal"><span class="head">Mon</span><span class="head">Tue</span><span class="head">Wed</span><span class="head">Thu</span><span class="head">Fri</span>';
-    var first = d(cur), mon = add(first, -((first.getUTCDay() + 6) % 7)), lastDay = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0));
-    var no = {}; sortedSheets().forEach(function (s, i) { no[s.date] = String(i + 1).padStart(3, "0"); });
-    for (var day = mon; day <= lastDay; day = add(day, 1)) {
-      var wd = day.getUTCDay(); if (wd === 0 || wd === 6) continue;
-      var key = iso(day), lab = DAY[wd] + " " + day.getUTCDate() + (day.getUTCMonth() !== first.getUTCMonth() ? " " + MON[day.getUTCMonth()] : ""), s = sm[key];
-      if (s) h += '<a class="c" href="sheet.html?d=' + key + '"><img class="pic" src="' + esc(s.img) + '" alt="Email drawing, ' + nice(day) + '" loading="lazy"><span><b>' + lab + "</b> · sheet " + no[key] + (s.emails != null ? "<br>" + esc(s.emails) + " emails" : "") + "</span></a>";
-      else if (day > now && day >= start) h += '<span class="c"><span class="next"></span><span class="muted">' + lab + "</span></span>";
-      else if (day < start) h += '<span class="c" aria-hidden="true"></span>';
-      else h += '<span class="c"><span class="off"></span><span class="muted">' + lab + "</span></span>";
+    h += '<div class="panel" style="border:0"><p class="b">' + esc(w.spec) + " / " + list.length + " sheet" + (list.length === 1 ? "" : "s") + " so far</p><p>" + esc(w.text) + "</p>";
+    h += '<p class="muted">Newest first. Grey marks a working day with no sheet.</p><div class="cal">';
+    if (list.length) {
+      // every working day from the newest sheet back to the first day of the series
+      for (var day = d(list[list.length - 1].date); day >= start; day = add(day, -1)) {
+        var wd = day.getUTCDay(); if (wd === 0 || wd === 6) continue;
+        var key = iso(day), lab = DAY[wd] + " " + nice(day), s = sm[key];
+        if (s) h += '<a class="c" href="sheet.html?d=' + key + '"><img class="pic" src="' + esc(s.img) + '" alt="Shadow Practice, ' + nice(day) + '" loading="lazy"><span><b>' + lab + "</b><br>sheet " + no[key] + (s.emails != null ? " · " + esc(s.emails) + " emails" : "") + "</span></a>";
+        else h += '<span class="c"><span class="off"></span><span class="muted">' + lab + "</span></span>";
+      }
     }
-    h += '</div><p class="muted">Grey: a working day with no sheet. Dashed: days still to come.</p></div>';
+    h += "</div></div>";
     return h;
   }
 
