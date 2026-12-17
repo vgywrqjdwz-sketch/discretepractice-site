@@ -21,7 +21,7 @@
 
   // ---------- shared header and footer ----------
   function header(active) {
-    var links = [["index.html", "Timeline", "timeline"], ["email-drawings.html", "Email drawings", "email"], ["works.html", "Index", "index"]];
+    var links = [["index.html", "Attention Residue", "timeline"], ["email-drawings.html", "Email drawings", "email"], ["works.html", "Index", "index"]];
     return '<div class="row top"><span></span><a class="b" href="index.html">' + esc(S.name) + '</a>' +
       '<form action="works.html"><label><span class="sr">Search the index</span><input class="search" type="search" name="q" placeholder="search" value="' + esc(q.get("q") || "") + '"></label></form>' +
       '<a class="b" href="about.html">about</a></div>' +
@@ -34,7 +34,7 @@
   // ---------- timeline (home) ----------
   function timeline() {
     var sm = sheetsByDate(), start = d(S.seriesStart), now = today();
-    var h = '<div class="intro"><p>A running record of the practice, week by week: the work that got made, the obligations that interrupted it, and the stretches where nothing was made at all. Since ' + nice(start) + ' each working day also leaves an email drawing, so the interruptions themselves become material.</p></div>';
+    var h = '<div class="intro"><h1 style="margin:0 0 4px;font-size:13px">Attention Residue</h1><p class="muted" style="margin:0 0 14px">the context switching tax, week by week</p><p>A running record of the practice, week by week: the work that got made, the obligations that interrupted it, and the stretches where nothing was made at all. Since ' + nice(start) + ' each working day also leaves an email drawing, so the interruptions themselves become material.</p></div>';
     h += '<div class="wk head"><span>Week</span><span>Dates</span><span>Interruptions</span><span>Email drawings, Mon–Fri</span><span>Other work made</span></div>';
     S.timeline.forEach(function (r) {
       if (r.type === "marker") { h += '<div class="marker">' + esc(validDate(r.date) ? nice(d(r.date)) : r.date) + " · " + esc(r.text) + "</div>"; return; }
@@ -130,7 +130,7 @@
     var h = '<div class="row b"><span>' + esc(w.no) + '</span><a href="email-drawings.html">' + esc(w.title) + '</a><span class="k" style="font-weight:400">Sheet ' + String(i + 1).padStart(3, "0") + '</span><span style="font-weight:400">' + nice(dt) + "</span></div>";
     h += '<div class="panel" style="border:0"><p class="b">' + DAY[dt.getUTCDay()] + " " + nice(dt) + (s.emails != null ? " / " + esc(s.emails) + " emails" : "") + (s.up != null ? " / " + esc(s.up) + " up, " + esc(s.across) + " across, " + esc(s.down) + " down" : "") + "</p>" +
       (s.note ? '<p class="muted">' + esc(s.note) + "</p>" : "") + '<div class="big"><img src="' + esc(s.img) + '" alt="Email drawing, ' + nice(dt) + '"></div>' +
-      '<span class="links">' + (prev ? '<a href="sheet.html?d=' + prev.date + '">← ' + nice(d(prev.date)) + "</a>" : "") + (next ? '<a href="sheet.html?d=' + next.date + '">' + nice(d(next.date)) + " →</a>" : "") + '<a href="index.html">That week on the timeline</a></span></div>';
+      '<span class="links">' + (prev ? '<a href="sheet.html?d=' + prev.date + '">← ' + nice(d(prev.date)) + "</a>" : "") + (next ? '<a href="sheet.html?d=' + next.date + '">' + nice(d(next.date)) + " →</a>" : "") + '<a href="index.html">That week in Attention Residue</a></span></div>';
     return h;
   }
 
@@ -144,7 +144,7 @@
     h += '<div class="panel" style="border:0">' + (w.spec ? '<p class="b">' + esc(w.spec) + "</p>" : "") + (w.text ? "<p>" + esc(w.text) + "</p>" : "");
     if (w.body) h += '<div class="prose">' + w.body.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
     if (w.images) h += '<div class="big">' + w.images.map(function (im, i) { return '<figure id="img' + i + '" style="margin:0"><img src="' + esc(im.src) + '" alt="' + esc(im.caption || w.title) + '">' + (im.caption ? '<figcaption class="muted" style="margin-top:6px">' + esc(im.caption) + "</figcaption>" : "") + "</figure>"; }).join("") + "</div>";
-    h += '<span class="links"><a href="works.html#' + esc(w.no) + '">← Index</a><a href="index.html">Timeline</a></span></div>';
+    h += '<span class="links"><a href="works.html#' + esc(w.no) + '">← Index</a><a href="index.html">Attention Residue</a></span></div>';
     return h;
   }
 
