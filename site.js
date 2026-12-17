@@ -21,7 +21,7 @@
 
   // ---------- shared header and footer ----------
   function header(active) {
-    var links = [["index.html", "Attention Residue", "timeline"], ["email-drawings.html", "Email drawings", "email"], ["works.html", "Index", "index"]];
+    var links = [["index.html", "Attention Residue", "timeline"], ["email-drawings.html", "Shadow Practice", "email"], ["works.html", "Index", "index"]];
     return '<div class="row top"><span></span><a class="b" href="index.html">' + esc(S.name) + '</a>' +
       '<form action="works.html"><label><span class="sr">Search the index</span><input class="search" type="search" name="q" placeholder="search" value="' + esc(q.get("q") || "") + '"></label></form>' +
       '<a class="b" href="about.html">about</a></div>' +
@@ -34,8 +34,8 @@
   // ---------- timeline (home) ----------
   function timeline() {
     var sm = sheetsByDate(), start = d(S.seriesStart), now = today();
-    var h = '<div class="intro"><h1 style="margin:0 0 4px;font-size:13px">Attention Residue</h1><p class="muted" style="margin:0 0 14px">the context switching tax, week by week</p><p>A running record of the practice, week by week: the work that got made, the obligations that interrupted it, and the stretches where nothing was made at all. Since ' + nice(start) + ' each working day also leaves an email drawing, so the interruptions themselves become material.</p></div>';
-    h += '<div class="wk head"><span>Week</span><span>Dates</span><span>Interruptions</span><span>Email drawings, Mon–Fri</span><span>Other work made</span></div>';
+    var h = '<div class="intro"><h1 style="margin:0 0 4px;font-size:13px">Attention Residue</h1><p class="muted" style="margin:0 0 14px">the context switching tax, week by week</p><p>A running record of the practice, week by week: the work that got made, the obligations that interrupted it, and the stretches where nothing was made at all. Since ' + nice(start) + ' each working day also leaves a drawing made from that day\'s email, a Shadow Practice in which the interruptions themselves become material.</p></div>';
+    h += '<div class="wk head"><span>Week</span><span>Dates</span><span>Interruptions</span><span>Shadow Practice, Mon–Fri</span><span>Other work made</span></div>';
     S.timeline.forEach(function (r) {
       if (r.type === "marker") { h += '<div class="marker">' + esc(validDate(r.date) ? nice(d(r.date)) : r.date) + " · " + esc(r.text) + "</div>"; return; }
       if (r.type === "gap") { h += '<div class="gap"><span>—</span><span>' + esc(r.from) + "–" + esc(r.to) + "</span><span>" + esc(r.text) + "</span></div>"; return; }

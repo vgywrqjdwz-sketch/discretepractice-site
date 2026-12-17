@@ -21,7 +21,7 @@ window.SITE = {
   // made: date made (YYYY-MM-DD or YYYY-MM), used to place the work on the timeline.
   works: [
     {
-      no: "014", title: "Daily Drawing (Email)", kind: "Drawing series", year: "2026–", made: "2026-12-15",
+      no: "014", title: "Shadow Practice", kind: "Drawing series", year: "2026–", made: "2026-12-15",
       page: "email-drawings.html", ongoing: true,
       spec: "Plotter drawing, ink on paper / one portrait sheet per working day",
       text: "Each sheet is drawn live from one day of administrative email. Marks drift up, across or down with the direction of address, and tighten or open with how constrained each reply felt at the moment of sending. The series grows by one sheet every working day. [Your own words here.]"
@@ -54,7 +54,7 @@ window.SITE = {
   // Email drawings and works appear in their week automatically, from their dates.
   timeline: [
     { type: "week", start: "2026-12-14", interruptions: ["[Interruption from your calendar, e.g. committee meeting, Tue 9:00–11:30]"] },
-    { type: "marker", date: "2026-12-15", text: "Daily email drawings begin: each working day's email is drawn by the plotter as it happens." },
+    { type: "marker", date: "2026-12-15", text: "Shadow Practice begins: each working day's email is drawn by the plotter as it happens." },
     { type: "week", start: "2026-12-07", interruptions: ["[Interruption]"] },
     { type: "gap", from: "[start date]", to: "[end date]", text: "No studio time. [What took these weeks]" }
   ]
