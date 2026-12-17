@@ -102,7 +102,7 @@
     var w = series(), sm = sheetsByDate(), start = d(S.seriesStart), list = sortedSheets();
     var no = {}; list.forEach(function (s, i) { no[s.date] = String(i + 1).padStart(3, "0"); });
     var h = '<div class="row b"><span>' + esc(w.no) + "</span><span>" + esc(w.title) + '</span><span class="k" style="font-weight:400">' + esc(w.kind) + ', ongoing</span><span style="font-weight:400">' + esc(w.year) + "</span></div>";
-    h += '<div class="panel" style="border:0"><p class="b">' + esc(w.spec) + " / " + list.length + " sheet" + (list.length === 1 ? "" : "s") + " so far</p><p>" + esc(w.text) + "</p>";
+    h += '<div class="panel" style="border:0"><p class="b">' + esc(w.spec) + " / " + list.length + " sheet" + (list.length === 1 ? "" : "s") + " so far</p>" + (S.shadowText || [w.text]).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
     h += '<p class="muted">Newest first. Grey marks a working day with no sheet.</p><div class="cal">';
     if (list.length) {
       // every working day from the newest sheet back to the first day of the series
