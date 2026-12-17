@@ -116,9 +116,10 @@
       var key = iso(day), lab = DAY[wd] + " " + day.getUTCDate() + (day.getUTCMonth() !== first.getUTCMonth() ? " " + MON[day.getUTCMonth()] : ""), s = sm[key];
       if (s) h += '<a class="c" href="sheet.html?d=' + key + '"><img class="pic" src="' + esc(s.img) + '" alt="Email drawing, ' + nice(day) + '" loading="lazy"><span><b>' + lab + "</b> · sheet " + no[key] + (s.emails != null ? "<br>" + esc(s.emails) + " emails" : "") + "</span></a>";
       else if (day > now && day >= start) h += '<span class="c"><span class="next"></span><span class="muted">' + lab + "</span></span>";
+      else if (day < start) h += '<span class="c" aria-hidden="true"></span>';
       else h += '<span class="c"><span class="off"></span><span class="muted">' + lab + "</span></span>";
     }
-    h += '</div><p class="muted">Grey: no sheet that day. Dashed: days still to come.</p></div>';
+    h += '</div><p class="muted">Grey: a working day with no sheet. Dashed: days still to come.</p></div>';
     return h;
   }
 
