@@ -7,6 +7,15 @@ window.SITE = {
   contact: "[contact email]",
   instagram: "", // e.g. "https://www.instagram.com/yourname/"
 
+  // Attention Residue: the text at the top of the home page, one paragraph per line.
+  residueSubtitle: "the context switching tax, week by week",
+  residueText: [
+    "When you leave one task for another, part of your attention stays behind. Organizational psychologists call this attention residue: the thoughts that keep circling the meeting you just left while you try to begin something else.",
+    "I am an artist and an academic administrator. Most weeks the two roles meet only as interruptions. Meetings crowd the day, and email fills any moment left free. The drawing on the table waits, the painting stays on the easel, and ideas never quite get to develop. Moving between the two is never free. In a single day I may need to address a dozen issues, each one thoughtfully. The exhaustion is intellectual, and that is the tax: each crossing costs something, and the cost is rarely written down.",
+    "This page writes it down. Each row is one working week: what interrupted it, what was made anyway, and the stretches when nothing was made at all. The grey rows are not empty. They are weeks given to other people, to students, colleagues and an institution I believe in and am also a small part of.",
+    "Where does that work go? Where does the art go when it is not made? This record does not answer. It keeps count."
+  ],
+
   // The daily email drawings, one per working day. Newest can go anywhere: the site sorts by date.
   // emails / up / across / down are optional counts shown under each sheet.
   seriesStart: "2026-12-15",
