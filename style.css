@@ -61,3 +61,13 @@ footer { padding: 40px 12px 40px 100px; color: #555; }
   .cal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 [hidden] { display: none !important; }
+
+/* drawings from live data */
+svg.drawn { display: block; background: #faf8f1; }
+svg.drawn polyline { fill: none; stroke-width: .32; stroke-linecap: round; stroke-linejoin: round; }
+svg.sh { width: 56px; height: 72px; }
+svg.pic { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+svg.full { width: min(100%, 66vh); height: auto; }
+svg.drawn polyline.fresh { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 6s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.now { color: #c3262e; }

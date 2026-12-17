@@ -72,7 +72,7 @@ window.SITE = {
   // Email drawings and works appear in their week automatically, from their dates.
   timeline: [
     { type: "week", start: "2026-12-14", interruptions: ["[Interruption from your calendar, e.g. committee meeting, Tue 9:00–11:30]"] },
-    { type: "marker", date: "2026-12-15", text: "Shadow Practice begins: each working day's email is drawn by the plotter as it happens." },
+    { type: "marker", date: "2026-12-15", text: "Shadow Practice begins: each working day's email is drawn mechanically as it happens." },
     { type: "week", start: "2026-12-07", interruptions: ["[Interruption]"] },
     { type: "gap", from: "[start date]", to: "[end date]", text: "No studio time. [What took these weeks]" }
   ]

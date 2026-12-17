@@ -17,6 +17,11 @@
   function sortedSheets() { return S.sheets.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
   function series() { return S.works.filter(function (w) { return w.ongoing; })[0]; }
   function workUrl(w) { return w.page || ("work.html?no=" + encodeURIComponent(w.no)); }
+  // A sheet is a photo (img) or, until it is photographed, the drawing from the controller's live data.
+  function pic(s, cls, alt) {
+    if (s.live) return '<svg class="' + cls + ' drawn" viewBox="0 0 215.9 279.4" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(alt) + '" data-day="' + s.date + '"></svg>';
+    return '<img class="' + cls + '" src="' + esc(s.img) + '" alt="' + esc(alt) + '" loading="lazy">';
+  }
   function validDate(s) { return /^\d{4}-\d{2}(-\d{2})?$/.test(s || ""); }
 
   // ---------- shared header and footer ----------
@@ -42,7 +47,7 @@
       var mon = d(r.start), fri = add(mon, 4), days = "", hasSeries = fri >= start;
       for (var i = 0; i < 5; i++) {
         var day = add(mon, i), key = iso(day), lab = DAY[day.getUTCDay()] + " " + day.getUTCDate(), s = sm[key];
-        if (s) days += '<a class="day" href="sheet.html?d=' + key + '"><img class="sh" src="' + esc(s.img) + '" alt="Email drawing, ' + nice(day) + '" loading="lazy">' + lab + "</a>";
+        if (s) days += '<a class="day" href="sheet.html?d=' + key + '">' + pic(s, "sh", "Shadow Practice, " + nice(day)) + lab + "</a>";
         else if (day > now && day >= start) days += '<span class="day"><span class="next"></span>' + lab + "</span>";
         else days += '<span class="day"><span class="none"></span>' + lab + "</span>";
       }
@@ -79,7 +84,7 @@
   }
   function thumbs(w) {
     var items = [];
-    if (w.ongoing) items = sortedSheets().reverse().slice(0, 8).map(function (s) { return '<a href="sheet.html?d=' + s.date + '"><img src="' + esc(s.img) + '" alt="Email drawing, ' + nice(d(s.date)) + '" loading="lazy"></a>'; });
+    if (w.ongoing) items = sortedSheets().reverse().slice(0, 8).map(function (s) { return '<a href="sheet.html?d=' + s.date + '">' + pic(s, "pic", "Shadow Practice, " + nice(d(s.date))) + "</a>"; });
     else items = (w.images || []).map(function (im, i) { return '<a href="work.html?no=' + encodeURIComponent(w.no) + "#img" + i + '"><img src="' + esc(im.src) + '" alt="' + esc(im.caption || w.title) + '" loading="lazy"></a>'; });
     return items.length ? '<div class="thumbs">' + items.join("") + "</div>" : "";
   }
@@ -103,13 +108,13 @@
     var no = {}; list.forEach(function (s, i) { no[s.date] = String(i + 1).padStart(3, "0"); });
     var h = '<div class="row b"><span>' + esc(w.no) + "</span><span>" + esc(w.title) + '</span><span class="k" style="font-weight:400">' + esc(w.kind) + ', ongoing</span><span style="font-weight:400">' + esc(w.year) + "</span></div>";
     h += '<div class="panel" style="border:0"><p class="b">' + esc(w.spec) + " / " + list.length + " sheet" + (list.length === 1 ? "" : "s") + " so far</p>" + (S.shadowText || [w.text]).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
-    h += '<p class="muted">Newest first. Grey marks a working day with no sheet.</p><div class="cal">';
+    h += '<p class="muted">Newest first. Today\'s sheet fills in here while I work, updated every few minutes. Grey marks a working day with no sheet.</p><div class="cal">';
     if (list.length) {
       // every working day from the newest sheet back to the first day of the series
       for (var day = d(list[list.length - 1].date); day >= start; day = add(day, -1)) {
         var wd = day.getUTCDay(); if (wd === 0 || wd === 6) continue;
         var key = iso(day), lab = DAY[wd] + " " + nice(day), s = sm[key];
-        if (s) h += '<a class="c" href="sheet.html?d=' + key + '"><img class="pic" src="' + esc(s.img) + '" alt="Shadow Practice, ' + nice(day) + '" loading="lazy"><span><b>' + lab + "</b><br>sheet " + no[key] + (s.emails != null ? " · " + esc(s.emails) + " emails" : "") + "</span></a>";
+        if (s) h += '<a class="c" href="sheet.html?d=' + key + '">' + pic(s, "pic", "Shadow Practice, " + nice(day)) + '<span><b>' + lab + "</b><br>sheet " + no[key] + (s.live && !s.signed && key === iso(today()) ? ' · <span class="now">drawing today</span>' : "") + (s.emails != null ? " · " + esc(s.emails) + " emails" : "") + "</span></a>";
         else h += '<span class="c"><span class="off"></span><span class="muted">' + lab + "</span></span>";
       }
     }
@@ -124,7 +129,7 @@
     var s = list[i], dt = d(s.date), prev = list[i - 1], next = list[i + 1];
     var h = '<div class="row b"><span>' + esc(w.no) + '</span><a href="email-drawings.html">' + esc(w.title) + '</a><span class="k" style="font-weight:400">Sheet ' + String(i + 1).padStart(3, "0") + '</span><span style="font-weight:400">' + nice(dt) + "</span></div>";
     h += '<div class="panel" style="border:0"><p class="b">' + DAY[dt.getUTCDay()] + " " + nice(dt) + (s.emails != null ? " / " + esc(s.emails) + " emails" : "") + (s.up != null ? " / " + esc(s.up) + " up, " + esc(s.across) + " across, " + esc(s.down) + " down" : "") + "</p>" +
-      (s.note ? '<p class="muted">' + esc(s.note) + "</p>" : "") + '<div class="big"><img src="' + esc(s.img) + '" alt="Email drawing, ' + nice(dt) + '"></div>' +
+      (s.note && !s.live ? '<p class="muted">' + esc(s.note) + "</p>" : "") + '<div class="big">' + pic(s, "full", "Shadow Practice, " + nice(dt)) + "</div>" + (s.live && !s.signed && s.date === iso(today()) ? '<p class="muted"><span class="now">Drawing today.</span> This sheet fills in while I work and updates every few minutes.</p>' : "") +
       '<span class="links">' + (prev ? '<a href="sheet.html?d=' + prev.date + '">← ' + nice(d(prev.date)) + "</a>" : "") + (next ? '<a href="sheet.html?d=' + next.date + '">' + nice(d(next.date)) + " →</a>" : "") + '<a href="index.html">That week in Attention Residue</a></span></div>';
     return h;
   }
@@ -143,10 +148,65 @@
     return h;
   }
 
+  // ---------- drawings from the controller's live data (live/data/, sent from the studio computer) ----------
+  var INK = { black: "#24262a", blue: "#1f3f9c", red: "#c3262e", green: "#1f7a4a", violet: "#6a3c9c", purple: "#6a3c9c", orange: "#e0711d", pink: "#d6528f", brown: "#7a4b2a", turquoise: "#1a9aa6", teal: "#16777c", gray: "#777777" };
+  var OPACITY = { f: .62, m: .72, s: .84, k: .9 };
+  var SVGNS = "http://www.w3.org/2000/svg", shown = {};
+  function getData(name) {
+    return fetch("live/data/" + name + ".json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function drawMarks(svg, marks, animate) {
+    marks.forEach(function (mark) {
+      mark.paths.forEach(function (path) {
+        var line = document.createElementNS(SVGNS, "polyline"), mid = path[Math.floor(path.length / 2)] || [];
+        line.setAttribute("points", path.map(function (p) { return p[0] + "," + p[1]; }).join(" "));
+        var c = mark.color || mark.pen;
+        line.setAttribute("stroke", /^#[0-9a-f]{6}$/i.test(c || "") ? c : INK[c] || "#777777");
+        line.setAttribute("stroke-opacity", OPACITY[mid[2]] || .75);
+        if (animate) { line.setAttribute("pathLength", "1"); line.setAttribute("class", "fresh"); }
+        svg.appendChild(line);
+      });
+    });
+  }
+  function fillDrawings() {
+    document.querySelectorAll("svg.drawn").forEach(function (svg) {
+      var day = svg.getAttribute("data-day");
+      getData(day).then(function (sheet) { drawMarks(svg, sheet.marks, false); svg.setAttribute("data-count", sheet.marks.length); }).catch(function () {});
+    });
+  }
+  function followToday() {
+    var key = iso(today()), s = sheetsByDate()[key];
+    if (!s || !s.live || s.signed || (page !== "email" && page !== "sheet" && page !== "timeline")) return;
+    setInterval(function () {
+      getData(key).then(function (sheet) {
+        document.querySelectorAll('svg.drawn[data-day="' + key + '"]').forEach(function (svg) {
+          var had = +(svg.getAttribute("data-count") || 0);
+          if (sheet.marks.length > had) { drawMarks(svg, sheet.marks.slice(had), true); svg.setAttribute("data-count", sheet.marks.length); }
+        });
+      }).catch(function () {});
+    }, 60000);
+  }
+  function mergeLive(days) {
+    var sm = sheetsByDate();
+    (days || []).forEach(function (day) {
+      if (!validDate(day.date) || day.date < S.seriesStart) return;
+      var s = sm[day.date];
+      if (s && s.photo) return;               // a photograph of the paper wins
+      if (s) { s.live = true; s.signed = day.signed; }
+      else S.sheets.push({ date: day.date, live: true, signed: day.signed });
+    });
+  }
+
   var page = document.body.dataset.page, out = { timeline: timeline, email: emailDrawings, index: index, sheet: sheet, work: work }[page];
   var main = document.getElementById("main");
-  document.getElementById("header").innerHTML = header(page === "sheet" ? "email" : page === "work" ? "index" : page);
-  if (out) main.innerHTML = out();
-  document.getElementById("footer").innerHTML = footer();
-  if (page === "index") wireIndex();
+  function render() {
+    document.getElementById("header").innerHTML = header(page === "sheet" ? "email" : page === "work" ? "index" : page);
+    if (out) main.innerHTML = out();
+    document.getElementById("footer").innerHTML = footer();
+    if (page === "index") wireIndex();
+    fillDrawings();
+    followToday();
+  }
+  if (page === "about" || page === "work") render();
+  else getData("days").then(mergeLive, function () {}).then(render);
 })();
