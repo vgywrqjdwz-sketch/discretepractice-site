@@ -45,7 +45,7 @@
       if (r.type === "marker") { h += '<div class="marker">' + esc(validDate(r.date) ? nice(d(r.date)) : r.date) + " · " + esc(r.text) + "</div>"; return; }
       if (r.type === "gap") { h += '<div class="gap"><span>—</span><span>' + esc(r.from) + "–" + esc(r.to) + "</span><span>" + esc(r.text) + "</span></div>"; return; }
       var mon = d(r.start), fri = add(mon, 4), days = "", hasSeries = fri >= start;
-      for (var i = 0; i < 5; i++) {
+      for (var i = 4; i >= 0; i--) {   // newest first: Fri at the left
         var day = add(mon, i), key = iso(day), lab = DAY[day.getUTCDay()] + " " + day.getUTCDate(), s = sm[key];
         if (s) days += '<a class="day" href="sheet.html?d=' + key + '">' + pic(s, "sh", "Shadow Practice, " + nice(day)) + lab + "</a>";
         else if (day > now && day >= start) days += '<span class="day"><span class="next"></span>' + lab + "</span>";
