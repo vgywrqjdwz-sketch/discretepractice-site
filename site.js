@@ -40,7 +40,7 @@
   function timeline() {
     var sm = sheetsByDate(), start = d(S.seriesStart), now = today();
     var h = '<div class="intro"><h1 style="margin:0 0 4px;font-size:13px">Attention Residue</h1><p class="muted" style="margin:0 0 14px">' + esc(S.residueSubtitle) + '</p>' + S.residueText.map(function (p) { return '<p style="margin:0 0 10px">' + esc(p) + '</p>'; }).join('') + '</div>';
-    h += '<div class="wk head"><span>Week</span><span>Dates</span><span>Interruptions</span><span>Shadow Practice, Mon–Fri</span><span>Other work made</span></div>';
+    h += '<div class="wk head"><span>Week</span><span>Dates</span><span>Interruptions</span><span>Shadow Practice, Fri–Mon</span><span>Other work made</span></div>';
     S.timeline.forEach(function (r) {
       if (r.type === "marker") { h += '<div class="marker">' + esc(validDate(r.date) ? nice(d(r.date)) : r.date) + " · " + esc(r.text) + "</div>"; return; }
       if (r.type === "gap") { h += '<div class="gap"><span>—</span><span>' + esc(r.from) + "–" + esc(r.to) + "</span><span>" + esc(r.text) + "</span></div>"; return; }
