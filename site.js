@@ -41,7 +41,16 @@
     var sm = sheetsByDate(), start = d(S.seriesStart), now = today();
     var h = '<div class="intro"><h1 style="margin:0 0 4px;font-size:13px">Attention Residue</h1><p class="muted" style="margin:0 0 14px">' + esc(S.residueSubtitle) + '</p>' + S.residueText.map(function (p) { return '<p style="margin:0 0 10px">' + esc(p) + '</p>'; }).join('') + '</div>';
     h += '<div class="wk head"><span>Week</span><span>Dates</span><span>Interruptions</span><span>Shadow Practice, Fri–Mon</span><span>Other work made</span></div>';
-    S.timeline.forEach(function (r) {
+    // Every week from the start of Shadow Practice up to now gets a row, even before it is written up in data.js.
+    var rows = S.timeline.slice(), have = {};
+    rows.forEach(function (r) { if (r.type === "week") have[r.start] = true; });
+    var thisMon = add(now, -((now.getUTCDay() + 6) % 7)), firstMon = add(start, -((start.getUTCDay() + 6) % 7)), extra = [];
+    for (var m = thisMon; m >= firstMon; m = add(m, -7)) if (!have[iso(m)]) extra.push({ type: "week", start: iso(m), interruptions: [] });
+    extra.forEach(function (row) {   // place it above the first row that is older
+      var at = rows.findIndex(function (r) { var k = r.type === "week" ? r.start : r.type === "marker" ? r.date : null; return k && k < row.start; });
+      rows.splice(at < 0 ? rows.length : at, 0, row);
+    });
+    rows.forEach(function (r) {
       if (r.type === "marker") { h += '<div class="marker">' + esc(validDate(r.date) ? nice(d(r.date)) : r.date) + " · " + esc(r.text) + "</div>"; return; }
       if (r.type === "gap") { h += '<div class="gap"><span>—</span><span>' + esc(r.from) + "–" + esc(r.to) + "</span><span>" + esc(r.text) + "</span></div>"; return; }
       var mon = d(r.start), fri = add(mon, 4), days = "", hasSeries = fri >= start;
